@@ -1,7 +1,28 @@
-Just some scribbled notes for a new API proposal.
+Just some scribbled notes for a new API proposal. Nothing is final.
 
+## Voice Groups
+
+Platform-independent voice fallback groups
+
+* Male
+* Female
+* Robot
+
+## Engines
+
+Probed in this order, can be forced during instantiation
+
+* say
+* espeak
+* festival
+* api
+
+## Sample Code
 ```javascript
 var Say = require('say');
+
+console.log(Say.voices()); // ['Samantha', 'Alex', ...];
+console.log(Say.engine()); // 'say' || 'espeak' || 'festival' || 'api'
 
 var robot = new Say({
   voice: Say.Voice.Robot
@@ -28,6 +49,10 @@ adhoc
   .voice("Bells")
   .export("Fin", Say.Export.WAV, "export.wav", function(err, path) {
   console.log("Done.");
+});
+
+var online = new Say({
+  engine: 'api'
 });
 
 ```
